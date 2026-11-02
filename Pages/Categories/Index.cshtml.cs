@@ -1,4 +1,3 @@
-using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using Neamtu_Marian_lab2.Models;
@@ -14,10 +13,29 @@ public class IndexModel : PageModel
         _context = context;
     }
 
-    public IList<Category> Category { get; set; } = default!;
+    public IList<Category> Category { get; set; } = new List<Category>();
 
-    public async Task OnGetAsync()
+    public IList<Book> Books { get; set; } = new List<Book>();
+
+    public int? SelectedCategoryID { get; set; }
+
+    public async Task OnGetAsync(int? id)
     {
-        Category = await _context.Category.ToListAsync();
+        Category = await _context.Category
+            .OrderBy(c => c.CategoryName)
+            .ToListAsync();
+
+        if (id != null)
+        {
+            SelectedCategoryID = id;
+
+            Books = await _context.Book
+                .Include(b => b.Authors)
+                .Include(b => b.Publisher)
+                .Where(b => b.BookCategories != null &&
+                            b.BookCategories.Any(bc => bc.CategoryID == id))
+                .OrderBy(b => b.Title)
+                .ToListAsync();
+        }
     }
 }

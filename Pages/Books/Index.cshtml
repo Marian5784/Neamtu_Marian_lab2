@@ -11,27 +11,44 @@
     <a asp-page="Create">Create New</a>
 </p>
 
+<form asp-page="./Index" method="get">
+    <div class="form-actions no-color">
+        <p>
+            Find by title or author:
+            <input type="text" name="SearchString"
+                   value="@Model.CurrentFilter" />
+
+            <input type="submit" value="Search"
+                   class="btn btn-primary" />
+
+            <a asp-page="./Index">Back to full List</a>
+        </p>
+    </div>
+</form>
+
 <table class="table">
     <thead>
         <tr>
             <th>
-                @Html.DisplayNameFor(model => model.Book[0].Title)
+                <a asp-page="./Index"
+                   asp-route-sortOrder="@Model.TitleSort"
+                   asp-route-searchString="@Model.CurrentFilter">
+                    Book Title
+                </a>
             </th>
+
             <th>
-                Author
+                <a asp-page="./Index"
+                   asp-route-sortOrder="@Model.AuthorSort"
+                   asp-route-searchString="@Model.CurrentFilter">
+                    Author
+                </a>
             </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Book[0].Price)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Book[0].PublishingDate)
-            </th>
-            <th>
-                PublisherName
-            </th>
-            <th>
-                Categories
-            </th>
+
+            <th>Price</th>
+            <th>PublishingDate</th>
+            <th>PublisherName</th>
+            <th>Categories</th>
             <th></th>
         </tr>
     </thead>
@@ -41,28 +58,31 @@
         {
             <tr>
                 <td>
-                    @Html.DisplayFor(modelItem => item.Title)
+                    @item.Title
                 </td>
+
                 <td>
                     @if (item.Authors != null)
                     {
                         @($"{item.Authors.FirstName} {item.Authors.LastName}")
                     }
                 </td>
+
                 <td>
-                    @Html.DisplayFor(modelItem => item.Price)
+                    @item.Price
                 </td>
+
                 <td>
-                    @Html.DisplayFor(modelItem => item.PublishingDate)
+                    @item.PublishingDate.ToShortDateString()
                 </td>
+
                 <td>
-                    @if (item.Publisher != null)
-                    {
-                        @item.Publisher.PublisherName
-                    }
+                    @item.Publisher?.PublisherName
                 </td>
+
                 <td>
-                    @if (item.BookCategories != null)
+                    @if (item.BookCategories != null &&
+                         item.BookCategories.Any())
                     {
                         @string.Join(", ",
                             item.BookCategories
@@ -70,6 +90,7 @@
                                 .Select(bc => bc.Category.CategoryName))
                     }
                 </td>
+
                 <td>
                     <a asp-page="./Edit" asp-route-id="@item.ID">Edit</a> |
                     <a asp-page="./Details" asp-route-id="@item.ID">Details</a> |
