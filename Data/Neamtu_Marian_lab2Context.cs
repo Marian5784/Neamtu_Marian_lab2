@@ -13,4 +13,8 @@ public class Neamtu_Marian_lab2Context(
     public DbSet<Neamtu_Marian_lab2.Models.Category> Category { get; set; } = default!;
 
     public DbSet<Neamtu_Marian_lab2.Models.BookCategory> BookCategory { get; set; } = default!;
+
+    public DbSet<Neamtu_Marian_lab2.Models.Member> Member { get; set; } = default!;
+
+    public DbSet<Neamtu_Marian_lab2.Models.Borrowing> Borrowing { get; set; } = default!;
 }
