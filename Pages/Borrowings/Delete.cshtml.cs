@@ -1,3 +1,4 @@
+
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
@@ -24,15 +25,18 @@ public class DeleteModel : PageModel
             return NotFound();
         }
 
-        var borrowing = await _context.Borrowing.FirstOrDefaultAsync(m => m.ID == id);
+        var borrowing = await _context.Borrowing
+            .Include(b => b.Member)
+            .Include(b => b.Book)
+                .ThenInclude(b => b!.Authors)
+            .FirstOrDefaultAsync(b => b.ID == id);
+
         if (borrowing is null)
         {
             return NotFound();
         }
-        else
-        {
-            Borrowing = borrowing;
-        }
+
+        Borrowing = borrowing;
 
         return Page();
     }
@@ -45,9 +49,11 @@ public class DeleteModel : PageModel
         }
 
         var borrowing = await _context.Borrowing.FindAsync(id);
+
         if (borrowing != null)
         {
             Borrowing = borrowing;
+
             _context.Borrowing.Remove(Borrowing);
             await _context.SaveChangesAsync();
         }

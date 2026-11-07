@@ -1,3 +1,4 @@
+
 @page
 @model Neamtu_Marian_lab2.Pages.Borrowings.EditModel
 
@@ -9,38 +10,59 @@
 
 <h4>Borrowing</h4>
 <hr />
+
 <div class="row">
     <div class="col-md-4">
         <form method="post">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
             <input type="hidden" asp-for="Borrowing.ID" />
-            <div class="form-group">
-                <label asp-for="Borrowing.MemberID" class="control-label"></label>
-                <input asp-for="Borrowing.MemberID" class="form-control" />
-                <span asp-validation-for="Borrowing.MemberID" class="text-danger"></span>
+
+            <div class="form-group mb-3">
+                <label asp-for="Borrowing.MemberID" class="control-label">
+                    Member
+                </label>
+
+                <select asp-for="Borrowing.MemberID"
+                        asp-items="Model.MemberList"
+                        class="form-control">
+                    <option value="">-- Select Member --</option>
+                </select>
+
+                <span asp-validation-for="Borrowing.MemberID"
+                      class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label asp-for="Borrowing.Member" class="control-label"></label>
-                <input asp-for="Borrowing.Member" class="form-control" />
-                <span asp-validation-for="Borrowing.Member" class="text-danger"></span>
+
+            <div class="form-group mb-3">
+                <label asp-for="Borrowing.BookID" class="control-label">
+                    Book
+                </label>
+
+                <select asp-for="Borrowing.BookID"
+                        asp-items="Model.BookList"
+                        class="form-control">
+                    <option value="">-- Select Book --</option>
+                </select>
+
+                <span asp-validation-for="Borrowing.BookID"
+                      class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label asp-for="Borrowing.BookID" class="control-label"></label>
-                <input asp-for="Borrowing.BookID" class="form-control" />
-                <span asp-validation-for="Borrowing.BookID" class="text-danger"></span>
+
+            <div class="form-group mb-3">
+                <label asp-for="Borrowing.ReturnDate"
+                       class="control-label"></label>
+
+                <input asp-for="Borrowing.ReturnDate"
+                       class="form-control" />
+
+                <span asp-validation-for="Borrowing.ReturnDate"
+                      class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label asp-for="Borrowing.Book" class="control-label"></label>
-                <input asp-for="Borrowing.Book" class="form-control" />
-                <span asp-validation-for="Borrowing.Book" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Borrowing.ReturnDate" class="control-label"></label>
-                <input asp-for="Borrowing.ReturnDate" class="form-control" />
-                <span asp-validation-for="Borrowing.ReturnDate" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <input type="submit" value="Save" class="btn btn-primary" />
+
+            <div class="form-group mt-3">
+                <input type="submit"
+                       value="Save"
+                       class="btn btn-primary" />
             </div>
         </form>
     </div>
@@ -51,5 +73,7 @@
 </div>
 
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
 }

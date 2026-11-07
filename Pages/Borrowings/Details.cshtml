@@ -1,3 +1,4 @@
+
 @page
 @model Neamtu_Marian_lab2.Pages.Borrowings.DetailsModel
 
@@ -10,39 +11,46 @@
 <div>
     <h4>Borrowing</h4>
     <hr />
+
     <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Borrowing.MemberID)
+        <dt class="col-sm-2">
+            Member
         </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Borrowing.MemberID)
+        <dd class="col-sm-10">
+            @if (Model.Borrowing.Member != null)
+            {
+                @(string.IsNullOrWhiteSpace(Model.Borrowing.Member.FullName)
+                    ? Model.Borrowing.Member.Email
+                    : Model.Borrowing.Member.FullName)
+            }
         </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Borrowing.Member)
+
+        <dt class="col-sm-2">
+            Book
         </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Borrowing.Member)
+        <dd class="col-sm-10">
+            @Model.Borrowing.Book?.Title
         </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Borrowing.BookID)
+
+        <dt class="col-sm-2">
+            Author
         </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Borrowing.BookID)
+        <dd class="col-sm-10">
+            @if (Model.Borrowing.Book?.Authors != null)
+            {
+                @($"{Model.Borrowing.Book.Authors.LastName} {Model.Borrowing.Book.Authors.FirstName}")
+            }
         </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Borrowing.Book)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Borrowing.Book)
-        </dd>
-        <dt class = "col-sm-2">
+
+        <dt class="col-sm-2">
             @Html.DisplayNameFor(model => model.Borrowing.ReturnDate)
         </dt>
-        <dd class = "col-sm-10">
+        <dd class="col-sm-10">
             @Html.DisplayFor(model => model.Borrowing.ReturnDate)
         </dd>
     </dl>
 </div>
+
 <div>
     <a asp-page="./Edit" asp-route-id="@Model.Borrowing.ID">Edit</a> |
     <a asp-page="./Index">Back to List</a>
