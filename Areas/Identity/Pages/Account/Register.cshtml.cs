@@ -117,6 +117,9 @@ public class RegisterModel : PageModel
                 _logger.LogInformation(
                     "User created a new account with password.");
 
+                // Atribuim automat rolul User
+                var role = await _userManager.AddToRoleAsync(user, "User");
+
                 // Adaugam utilizatorul si in tabelul Member
                 if (!_context.Member.Any(m => m.Email == Input.Email))
                 {
